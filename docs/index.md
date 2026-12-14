@@ -1,4 +1,4 @@
-# Groom Brush — User Guide (v0.3.0)
+# Groom Brush — User Guide (v0.4.0)
 
 🇺🇸 English | [🇰🇷 한국어](./KO_index.md)
 
@@ -9,6 +9,71 @@ Groom Brush lets you comb, smooth, cut, clump, lift, curl and otherwise reshape 
 *Unreal Engine 5.8 editor captures. The pictures in this guide are composed from real captures of the plugin; the captions in the pictures were added afterwards.*
 
 Groom Brush is sold on Fab by [Chamiseul Studio Ci](https://www.fab.com/sellers/Chamiseul%20Studio%20Ci). This guide is also included in the plugin as `Docs/GroomBrush_Guide.md`.
+
+## Release notes
+
+### 0.4.0 (Unreal Engine 5.8)
+
+* **Ask an AI assistant to style the hair** (Unreal Engine 5.8 and later): "make the hair at the back clumpier", "comb it back", "a bit more volume on top". The Unreal Assistant and MCP clients (Claude Code and others) get Groom Brush tools; one request is one Ctrl+Z step (see *AI assistants*).
+* **Distance LODs for hair cards**: *Card LODs* 2 or 3 also builds lighter cards for further away (see *Hair cards*).
+* Fixed: **Show the cards / tubes in the viewport would not stay ticked on a MetaHuman** (its LOD Sync component took the LOD back every frame).
+* Fixed: on MetaHuman hair the **back of the head disappeared at the card or tube LOD** (the groom hides one hair group in its far LODs). Removing the cards also brings the groom's far meshes back.
+* Fixed: **cards and tubes of MetaHuman hair came out darker than the strands**. They now read the MetaHuman material's melanin, redness, dye and grey amount, and their shading is lighter (*Color Depth* 1.0, *Self Shadow* 0.3).
+* Improved: **hair cards follow parted hair better** (solid tabs on the forehead are gone): a clump whose strands go two ways gets its own cards, card ends narrow, and card points under the skin are lifted above it. Parted hair needs more cards for this (MetaHuman MediumWavyBob: 2204 to 2999 cards, 110k to 137k triangles). Press *Build cards* again for cards made before.
+* Fixed: **blonde, light and white hair cards and tubes came out darker than the strands**. The lighter the natural hair colour, the more the material lifts their colour and scattered light. Dyed and painted colours are not changed; dyed hair can still look different on cards than on strands.
+* Fixed: **dark hair cards and tubes showed a grey sheen** against light from behind. The material now lets through less of that light the darker the hair is; light hair looks as before.
+* Improved: **hair cards show strand lines** instead of smooth ribbons. The material draws them along each card at a size that follows the distance, and they fade out when a card is only a few pixels wide. The setting *Strand Detail* (1 on cards built here; 0 switches it off) is in the card material instance. Press *Build cards* again for cards made before.
+* **Braids**: the Hair Tie tool also plaits. **Braid** and **Twin braids** buttons make a three-bundle braid at the back or on both sides, and *Plait into a braid* turns any tie into a braid. The weave is a real plait (every strand passes in front of the middle one, then behind it), with a *flat twist* and a *rope* as other styles, and sliders for width, crossings, depth, roundness, bumps, end size, turn, loose tip and stray hairs (see *Hair tie*).
+* **Pen pressure**: a drawing tablet or pen display changes the brush with its pressure (*Pen pressure* in the Brush section: strength or size, and how light the lightest touch is). It uses Unreal's *Stylus Input* plugin, which Groom Brush turns on by itself. The mouse is not affected.
+* **Hair of another head** (a hairstyle made for another head, for example a MetaHuman sample style on your character) is edited where it is drawn: the brush no longer works below the hair.
+* **Quick strokes share one rebuild**: after a stroke the wait grows with the time a rebuild takes (*Wait longer when a rebuild is slow*), the screen tells how many strokes wait, and **Enter** shows them at once.
+* New **Hair Tie** tool (Shift+4): one button makes a **low or high ponytail, twin tails, a half-up or a bun**, or click the hair to tie it there. **Tie strength**, bundle size, volume, hang, fan and waves; a band on the head (rubber band, hair elastic or scrunchie, any colour); drag the band to move it; **Open** and **Tie again** whenever you like (see *Hair tie*).
+* **A tie holds in the hair simulation**: in play the tied hair stays in its band and the hair below it still swings (*Keep the tie in simulation*, on by default). Playing or simulating keeps the ties and the undo steps.
+* New groom action **Guides to Strands**: makes strands out of the guides, the opposite of the Guide tool.
+* Three new brushes: **Grab** (take hold of the hair and drag it; dragging back puts it back; works with Symmetry), **Twist** (swirl the hair around the brush centre) and **Part** (drag a parting). Keys Shift+1, 2, 3; all three also in the scripting library.
+* **The right mouse button only moves the view.** It no longer smooths the hair (use Shift + left button), and a right click while a groom is edited no longer changes the selection. With the right or middle button down, the left button moves the view too.
+* **Fast strokes are filled in**: the brush steps along the hair surface between two mouse positions, and the last movement before the button goes up is applied.
+* **Cut is exact**: whole segments are tested (a small brush between two control points cuts), and with *Projected falloff* or on guides the cut sits on the rim of the brush circle instead of in the middle of a segment.
+* **Smooth** keeps the hair length (new option *Keep hair length*, on).
+* **Length** extends or trims the tips, so curls and waves keep their size (new default; *Scale the whole hair* works as before).
+* Fixed: on a scaled groom component Comb and Slide moved the hair by the wrong distance.
+* Clump to the nearest guide runs on all CPU cores.
+* A narrow panel no longer draws the hair group label under the *Sim* box.
+
+### 0.3.0 (Unreal Engine 5.8)
+
+* **English / Korean**: a button at the top of the panel switches the language of the panel and of the viewport text.
+* New **Combine grooms (Beta)**: builds one groom asset from the target groom and any number of other grooms (hair, eyebrows, eyelashes, moustache, beard, a bun, a fringe), picked from the grooms of your project folders (searched automatically), the MetaHuman sample grooms of the engine or the Content Browser. Grooms made for another head are fitted to the head of the target (with a fit check of the roots against the skin), every added groom shows in the viewport first, and the result gets its own binding, can be assigned to the target at once, and works with hair cards and tubes. Also: one-click face sets, group rename and reorder, part presets (no simulation for brows, lashes, fuzz; a hair colour for the added parts), recipes (save and load a combination) and a fit check of every hair group against the skin.
+* New **Hair cards (Beta)**: every clump of the ticked hair groups becomes a card (a flat strip), the strands of the clump are drawn into a texture atlas (coverage, hair parameters, colour), and the strips are added to the groom as an extra LOD (Unreal's Cards geometry) with their own hair material. Cards per group, rings, width, strands per card, strand thickness, texture size, the screen size of the switch, painted strand colours in the atlas, a card colour, remove and rebuild, and a viewport preview of the card LOD. Everything runs inside the editor. The atlas has coverage, depth, tangent, hair parameters and colour planes, and **Make textures for existing cards** draws such an atlas for cards the groom already has (experimental).
+* **Hair cards made like Unreal's (the MetaHuman card LODs as the reference):** tiles drawn the way Unreal's card generator draws them (neat strands, dense to sparse tiles, flyaways), the compact texture layout on a 4096 atlas (2048 for small groups), cards that lie in the layer of the hair and do not fan out, rings by length and curvature, up to 1200 cards per group. New console command `GroomBrush.ForceLOD <lod> [component]` to compare LODs in the viewport.
+* **Hair cards: texture tiles and layers.** The cards of a group share large strand textures drawn from typical clumps (**Texture tiles**, much finer strands), longer hair gets an inner layer of cards that hides the scalp (**Layers**), and the hairline is uneven and soft.
+* **Hair cards and tube hair get a real hair material and better textures:** the new `M_GroomBrush_HairCards` uses the melanin hair model of the strands material on the atlas (root to tip, a shade per strand, highlights, dye), a dithered coverage mask, a depth offset, **Color Depth** and **Self Shadow**; cards and tubes follow the strands' colour (also when a preset or slider changes). The atlas strands are finer, taper and fade at both ends, lean their own way and fill the whole card; dense groups get more cards, clumps of hair growing out of the skin get crossed cards. Tubes get a shared strand texture (strands, gaps, broken up tips). *Use the painted colours* is off by default for cards and tubes.
+* New **Tube hair (Beta)**: every clump of the ticked hair groups becomes a tube; the tubes are saved as static meshes and added to the groom as an extra LOD (Unreal's Meshes geometry) for hair seen from far away. Tubes per group, corners, rings, thickness, tip size, the screen size of the switch, painted strand colours carried into the tubes, a tube colour, remove and rebuild, and a viewport preview of the tube LOD.
+* New **Paint (Beta)** tool: paint the colour and the roughness of the strands into the groom (root to tip gradient, eyedropper on key I, fill and clear). The values are stored with the groom asset. The Groom Brush hair material can show them (*Use Groom Color*, new *Use Groom Roughness*).
+* New **Simulation** section: the hair physics of each hair group (gravity, wind, air drag, stiffness and damping, thickness, density, sub steps, iterations), starting points (Stiff, Soft, Ponytail, Loose curls), **a root to tip gradient of the simulation strength** (root strength, tip strength, curve), copy to the other groups, with Undo.
+* The hair group list no longer runs over the Zone buttons.
+
+### 0.2.1
+
+* **Unreal Engine 5.6, 5.7 and 5.8**: one source package per engine version, the same plugin and the same results on each. Brush calculations run at the same speed on all of them; the engine rebuild after a stroke is about twice as fast on 5.8 as on 5.6 and 5.7 for grooms with cards.
+* **Panel in work order**: Target, Tool, Brush (with its four presets), Tool options, Curves, Symmetry and Hair groups come first, the sections you use now and then (Selection mask, Groom actions, Hair material, Update, Display, Shortcuts) follow. Every section folds by clicking its header, the state is kept while the editor runs. Picking the Mask tool opens the Selection mask, picking Zone opens the Hair groups. The bar at the bottom starts with Undo Stroke and Redo; Bake to Asset is the wide blue button at its end.
+* New hair material preset **Caramel Brown**: soft, silky light brown with a rosy warmth, a few sun streaks and honey ends.
+* Undo and Redo: on 5.6 and 5.7 going back to a state you have been in is restored from the cache at once.
+* On 5.6 the groom asset keeps one description (Unreal's own editing API does too): the curves are in the asset from every stroke on, so Bake to Asset has nothing left to do and Reload reads the current curves. Duplicate the asset first, as always.
+
+### 0.2.0
+
+* New **Zone (Beta)** tool: moves hair into its own hair group so that the group can have its own simulation. Per-group *Sim* switch, *Into* / *Back* / *Merge*, full Undo (see *Simulation zones*).
+* Viewport hotkeys: hold **B**, **N** or **M** and move the mouse to change radius, strength or falloff; **-** **=**, **;** **'**, **,** **.** step strength, falloff and tip weight.
+* The selection mask is drawn in red, so it no longer looks like the editor's yellow selection.
+* Faster rebuilds: the groom is rebuilt once per commit (a bake rebuilt it twice, a groom with several clump IDs per strand once more).
+* Bound grooms (MetaHuman hair): Slide no longer rebuilds the binding after every stroke, and Thin, Add and Zone rebuild it in the background. The editor no longer stands still for seconds after these tools.
+* Undo and Redo are quicker on grooms with cards, and a state you return to a second time is restored from the cache.
+* The first stroke no longer pauses: the curve boxes and the scalp collision grid are built when the groom is loaded.
+
+### 0.1.0
+
+First release.
 
 ## 1. Requirements
 
@@ -32,12 +97,14 @@ A groom does not need a binding. If the groom has a Groom Binding, Groom Brush u
 1. Place an actor with a Groom Component in the level (for example a MetaHuman) and **select it**.
 2. Click the **Groom Brush** button in the level editor toolbar, or open **Window > Groom Brush**. The Groom Brush panel opens.
 3. Press **Activate Mode**. The viewport now paints hair with the selected tool.
-4. Pick a tool (keys **1-9**, **0** for the mask), set Radius and Strength, and drag over the hair. The curves under the brush are drawn as lines, so you see exactly what a stroke changes.
+4. Pick a tool (keys **1-9**, **0** for the mask, **Shift+1 ... 4** for Grab, Twist, Part and Hair Tie), set Radius and Strength, and drag over the hair. The curves under the brush are drawn as lines, so you see exactly what a stroke changes.
 5. Work on a different groom component of the same actor (hair, beard, eyebrows ...) with the **<** and **>** buttons.
 6. When you are happy press **Bake to Asset**, then save the Groom Asset in the Content Browser.
 
 !!! warning "Make a backup"
     Groom Brush edits the groom asset itself, not a copy. Duplicate the groom asset (or keep your project under version control) before you start. **Undo Stroke** restores the curves from before the last stroke while the mode is active.
+
+**Language:** the button at the top right of the panel switches the panel and the viewport text between English (default) and Korean (한국어). The choice is remembered.
 
 <a href="assets/panel.jpg"><img src="assets/panel.jpg" alt="The Groom Brush panel"></a>
 
@@ -48,7 +115,7 @@ The panel follows the order of the work. Click the header of a section to fold o
 | Section | Used for |
 |---|---|
 | **Target** | The groom that is edited, **Activate Mode**, the **<** **>** buttons, **Reload Asset** |
-| **Tool** | The tools (keys 1-9 and 0) |
+| **Tool** | The tools (keys 1-9, 0 and Shift+1 to 4) |
 | **Brush** | Four starting points (Soft, Sharp, Tips Only, Reset), radius, strength, falloff, tip weight, front side, scalp collision |
 | **Tool options** | The options of the tool you picked |
 | **Curves** | Guides, strands, strands follow guides, projected falloff |
@@ -67,9 +134,11 @@ The panel follows the order of the work. Click the header of a section to fold o
 | Input | Action |
 |---|---|
 | Left mouse button | Paint with the selected tool |
-| Shift + left mouse button, or right mouse button | Smooth (with any tool) |
+| Shift + left mouse button | Smooth (with any tool) |
 | Ctrl + left mouse button | Invert the tool (spread, push, shrink, remove guides, erase mask ...) |
 | **1 ... 9**, **0** | Comb, Smooth, Cut, Clump, Lift, Length, Straighten, Frizz, Thin, Mask |
+| **Shift + 1, 2, 3, 4** | Grab, Twist, Part, Hair Tie |
+| Ctrl + click on a hair band (Hair Tie) | Open the tie, or tie it again |
 | **[** and **]** | Smaller / bigger brush |
 | Hold **B**, **N** or **M** and move the mouse sideways | Adjust the brush radius (B), strength (N) or falloff (M) live (version 0.2). The brush stays where it is, and **F** keeps focusing the viewport |
 | **-** and **=** | Lower / higher strength (version 0.2) |
@@ -77,7 +146,7 @@ The panel follows the order of the work. Click the header of a section to fold o
 | **,** and **.** | Lower / higher tip weight (version 0.2) |
 | Ctrl + Z, Ctrl + Shift + Z or Ctrl + Y | Undo stroke, redo stroke |
 | Esc while stroking | Cancel the stroke |
-| Middle mouse button | Viewport navigation as usual |
+| Right and middle mouse button | Viewport navigation as usual (the brush does not react) |
 
 ## 5. Tools
 
@@ -86,11 +155,11 @@ The panel follows the order of the work. Click the header of a section to fold o
 | Tool | What it does |
 |---|---|
 | **Comb** | Drags the hair along the cursor. Roots stay pinned. *Keep segment length* lets the hair swing after the moved point instead of stretching. |
-| **Smooth** | Relaxes curves towards the average of their neighbours. |
-| **Cut** | Scissors. Cuts every touched strand where it enters the brush (sphere) or along one line (plane, horizontal on screen or at a world height). Options: keep root, jitter, keep at least, keep point count, soft edge. |
+| **Smooth** | Relaxes curves towards the average of their neighbours. *Keep hair length* (on) keeps every segment at its length, so smoothing does not shorten the hair. |
+| **Cut** | Scissors. Cuts every touched strand where it enters the brush (sphere) or along one line (plane, horizontal on screen or at a world height). The whole strand is tested, so a small brush between two control points cuts too. Options: keep root, jitter, keep at least, keep point count, soft edge. |
 | **Clump** | Pinches hair together. Modes: pull to the brush axis, to the nearest guide, or to the middle of each clump. Options: start, shape, twist, noise. Ctrl spreads. |
 | **Lift** | Pulls hair towards the camera or straight up. Ctrl pushes it back. |
-| **Length** | Grows the touched curves. Ctrl shrinks them. |
+| **Length** | Grows the touched curves. Ctrl shrinks them. *Extend or trim the tips* (default) lengthens the hair the way its end points and shortens it by trimming, so curls and waves keep their size; *Scale the whole hair* grows it about the root. |
 | **Straighten** | Straightens curves along root to tip, keeping their length. |
 | **Frizz** | Waves, curls or kinks. Curl size and frequency are adjustable. Hold the brush longer for a stronger pattern. |
 | **Thin** | Deletes strands under the brush. Guides are never deleted. |
@@ -100,11 +169,65 @@ The panel follows the order of the work. Click the header of a section to fold o
 | **Add (Beta)** | Plants new strands on the scalp under the brush, shaped like the hair around them. Ctrl thins. Works on strands. |
 | **Zone (Beta)** | Moves the hair under the brush into another hair group, so that the group can have its own simulation (see *Simulation zones*). Ctrl moves it back. |
 | **Paint (Beta)** | Paints the colour and/or the roughness of the strands into the groom (see *Painting colour and roughness*). Ctrl paints the base values back, key **I** picks the colour under the brush. |
+| **Grab** (new in 0.4) | Takes hold of the hair under the brush and drags it: what you grabbed follows the cursor until you let go, and dragging back puts it back. Strength 1 follows the cursor fully. *Keep hair length* lets the hair swing after the grabbed part. Works with Symmetry. |
+| **Twist** (new in 0.4) | Swirls the hair around the brush centre as seen from the camera (a whorl, a twisted lock). Hold to keep turning, Ctrl turns the other way. *Speed* sets the degrees per second; a higher Tip Weight keeps the roots calmer. The hair keeps its length. |
+| **Part** (new in 0.4) | Drag along the line where a parting should be (for example from the forehead back): every hair under the brush moves to the side of the line its root is on. A few passes clear it, Ctrl closes it again. *Width* sets the gap (a share of the radius), *Reach* how deep under the hair the brush gets to the roots. Part always moves guides and strands together. |
+| **Hair Tie** (new in 0.4) | Ties the hair: ponytails, twin tails, half-up, bun, or a tie where you click (see *Hair tie*). |
 | **Mask** | Paints which hair the other tools may edit (see section 8). |
 
 Each tool shows its own options in the **TOOL OPTIONS** section of the panel.
 
 <a href="assets/new_tools.jpg"><img src="assets/new_tools.jpg" alt="Frizz curls, Puff and Add"></a>
+
+### Hair tie (new in 0.4)
+
+Ties the hair into a ponytail, twin tails, a half-up, a bun or a braid, with a band on the head.
+
+<a href="assets/hair_tie.jpg"><img src="assets/hair_tie.jpg" alt="Hair tie: low and high ponytail, twin tails, half up, bun and tie strength"></a>
+
+<a href="assets/hair_tie_sim.jpg"><img src="assets/hair_tie_sim.jpg" alt="A ponytail in the hair simulation: falling without the hold, in its tie with it"></a>
+
+<a href="assets/hair_tie_panel.jpg"><img src="assets/hair_tie_panel.jpg" alt="The Hair Tie options in the panel" width="420"></a>
+
+**Three steps**
+
+1. Select the character, open Groom Brush, press **Activate Mode** and pick **Hair Tie** (Shift+4).
+2. Press a hairstyle button in **Tool options**: **Low ponytail**, **High ponytail**, **Twin tails**, **Half up**, **Bun**, **Braid** or **Twin braids**. The hair is tied at once. (Or click on the hair: it is gathered there.)
+3. Fine tune with the sliders. When you are happy, press **Bake to Asset** and save the groom.
+
+**Open it, tie it again**
+
+* **Open** lets the chosen tie go for a while: the hair hangs free, the tie keeps its place and settings. **Tie again** closes it on the hair as it is then, so you can comb or cut in between. **Open all** / **Tie all again** do the same with every tie. **Ctrl + click** on a band in the viewport does the same as the button.
+* **Delete tie** / **Delete all ties** remove a tie: the hair gets its shape back.
+* **<** and **>** choose the tie the buttons and sliders change. Its band is marked yellow, an open tie is darker. Drag a band to move the tie.
+
+| Setting | What it does |
+|---|---|
+| **Tie strength** | How tightly the hair is bound. High: a narrow, sleek bundle. Low: loose, with some droop and more volume. |
+| **Keep the tie in simulation** | On (default): when the hair simulates, the tied hair stays in its band instead of falling, and the hair below it still swings. Untick to give the hair its own physics back. |
+| **Bundle size** | Thickness of the bundle inside the band (cm). |
+| **Volume** | Fullness the hair keeps on its way to the band. |
+| **Hang down** | How soon the hair below the band falls. |
+| **Fan out** | How far the tail opens. |
+| **Keep waves** | How much of the waves and curls stay below the band. |
+| **Ponytail below the band** / **Coil into a bun** / **Plait into a braid** | A hanging tail, a bun or a braid. |
+| **braid: plait** / **flat twist** / **rope** | How a braid is woven. The hair of the band is split in three by the side it comes through. *Plait*: the three bundles pass in front of and behind each other (the classic braid). *Flat twist*: three strands on one line that turns over. *Rope*: three strands wound round each other. |
+| **Braid width** | How far apart the three strands swing (1: about the width of the band). |
+| **Braid crossings** | Distance between crossings. Lower: tighter braid with more crossings. |
+| **Braid depth** / **Braid roundness** | How far the strands pass in front of and behind each other (0 flat), and how far they are lifted off the middle (round instead of a flat ribbon). |
+| **Braid bumps** | A strand is thin where the others squeeze it in the middle and fat at the edge; 0 makes every strand a constant tube. |
+| **Braid end size** / **Braid turn** | How big the braid is at its end, and how many turns its flat face makes over its length (so it is not thin from the side). |
+| **Loose tip** / **Stray hairs** | The share of the braid at its end that stays unbraided, and the share of hairs that stray out of the weave. |
+| **Show a band** | A band on the head: thin rubber band, hair elastic or scrunchie, in the **Band colour**. It is saved with the level. **Remove all bands of this character** takes them off. |
+| **A click ties all hair** | On: a click gathers all the hair there. Off: only the hair under the brush circle. A painted selection mask always decides which hair is tied. |
+
+Good to know
+
+* Hair too short to reach the band stays as it is; the panel shows how many. The strands keep their length, and the roots do not move.
+* With **Symmetry** on, a click makes one tie on each side.
+* A tie can be opened, adjusted and deleted while Groom Brush is editing this groom; playing the level in between is fine. After you switch to another groom, reload the asset or leave the mode, the hair keeps the tied shape as ordinary edited hair; the bands stay on the character.
+* **How the tie holds in the simulation:** the hair groups with tied hair get the *Groom Springs* solver with gravity preloading, a little stiffer near the roots and very soft further down: the shape stays while the hair below the band swings. A bun is held to the tip. Hair of the same group that is not tied keeps its groomed shape more firmly near the roots too. Press **Play** (or **Simulate**) to see it: the editor viewport shows the groomed shape. Deleting or opening the ties, or unticking the box, gives the groups their own physics back; after changing **Simulation** values of a held group, press Play again to check.
+* Opening a groom later, the ties are gone but the hold stays with the tied hair; untick **Keep the tie in simulation** to release it.
 
 ## 6. Brush settings
 
@@ -112,6 +235,7 @@ Each tool shows its own options in the **TOOL OPTIONS** section of the panel.
 * **Presets**: Soft, Sharp, Tips Only and Reset change only the brush values, never the groom.
 * **Front side only** and **Front depth** keep a stroke on the visible side of the groom so the hidden back is untouched.
 * **Projected falloff** reaches everything under the brush circle on screen, good for silhouettes.
+* **Fast strokes**: when the cursor moves quickly, the brush fills in steps between two mouse positions along the hair surface, so a fast cut, comb or paint stroke does not skip over hair.
 * **Scalp collision** and **Skin offset**: no brush pushes hair into the head. Points that would go under the skin are put back on it, to the offset you set. Hair that already is under the skin stays where it is.
 
 ### Curves: guides and strands
@@ -120,9 +244,14 @@ Each tool shows its own options in the **TOOL OPTIONS** section of the panel.
 * **Strands follow guides**: when only guides are edited, each strand follows its three nearest guides, like guide interpolation in Blender.
 * **Hair groups**: choose which hair groups of the groom are edited (All, Only, or tick individual groups). **Fill Sparse** adds guides to groups that have too few.
 
+### Pen
+
+* *Pen pressure*: with a pen (drawing tablet, pen display) the brush follows the pressure. *Lightest touch* is how much of the brush is left at the lightest touch (1: pressure changes nothing); *Pressure changes the size* switches between strength and size. While the pen touches the screen the viewport text shows the pressure.
+* It needs the engine's *Stylus Input* plugin (Groom Brush turns it on). The console command `GroomBrush.Pen` shows whether the pen is seen: windows listened to, packets and the last pressure.
+
 ### Update
 
-* *Rebuild on stroke end* commits a stroke when you release the mouse. *Rebuild delay* batches quick strokes. *Keep binding when roots unchanged* keeps the binding of a bound groom (MetaHuman hair) while no curve is added or removed, so the hair does not disappear after a stroke: exact when no root moved, and after Slide (roots moved) every hair keeps following the skin it was on until the next bake brings the binding up to date. Thin, Add and Zone change the curves, so the binding rebuilds in the background: the editor stays usable and the hair is back after a moment. *Live rebuild while dragging (Beta)* updates during the drag at the cost of a full rebuild per interval.
+* *Rebuild on stroke end* commits a stroke when you release the mouse. *Rebuild delay* batches quick strokes; *Wait longer when a rebuild is slow* makes the wait half of the last rebuild time (at most 1.5 s), and **Enter** shows the waiting strokes at once. *Keep binding when roots unchanged* keeps the binding of a bound groom (MetaHuman hair) while no curve is added or removed, so the hair does not disappear after a stroke: exact when no root moved, and after Slide (roots moved) every hair keeps following the skin it was on until the next bake brings the binding up to date. Thin, Add and Zone change the curves, so the binding rebuilds in the background: the editor stays usable and the hair is back after a moment. *Live rebuild while dragging (Beta)* updates during the drag at the cost of a full rebuild per interval.
 * **Rebuild Groom** rebuilds the derived data and the binding from the current curves.
 * **Bake to Asset** writes the edited curves into the groom asset and its Source description, so they survive saving and reloading.
 
@@ -151,6 +280,7 @@ Actions work on the whole groom and can be undone with **Undo Stroke**.
 * **Clump Strands to Guides**: pulls every strand onto its nearest guide. Sliders: Clump amount, start, shape, twist, noise. With **Live (Beta)** on, the groom follows the sliders and the button accepts the result. The groom needs guides; use the Guide tool or *Add Random Guides* first.
 * **Assign Clump IDs**: every strand gets the clump ID of its nearest guide (Clump size, Clump seed). Unreal uses clump IDs for shading and simulation.
 * **Add Random Guides** (percentage of strands) and **Set Guide Resolution** (control points per guide).
+* **Guides to Strands** (new in 0.4): makes strands out of the guides of the ticked hair groups, the opposite of the Guide tool. **Strands per guide** 1 is an exact copy of every guide; more plant extra strands within **Spread** (cm) of the guide root that gather towards it at the tip. Width and colour come from the nearest strand (a fine default width if the group has no strands); a painted selection limits which guides are used; the guides stay.
 * **Show all guides** draws every guide of the ticked hair groups. Unreal never renders guides, so this is the only way to see them.
 
 <a href="assets/groom_actions.jpg"><img src="assets/groom_actions.jpg" alt="Groom actions"></a>
@@ -216,10 +346,11 @@ The atlas holds the same data Unreal's own card generator writes: **coverage** (
 The cards have a **real hair material**, `M_GroomBrush_HairCards`: the same melanin hair model as the Groom Brush strands material (Hair shading, melanin and redness, darker roots and lighter tips, a different shade per strand, grey strands, highlights, dye and ombre), read from the atlas. The coverage is a dithered opacity mask (soft strand edges with temporal anti aliasing), the depth pushes the strands behind the card plane back (the hair keeps volume where cards cross), and two settings make a flat card look like many fibres deep: **Color Depth** (the colour deepens where light passes several strands) and **Self Shadow** (strands behind the front ones and near the roots get less light). The cards take the colour of the strands material of the groom when they are built and again whenever a **Hair Material** preset or slider changes, so cards and strands match.
 
 1. Tick the hair groups that should get cards (see *Hair groups*). Open **Hair cards (Beta)**.
-2. Set **Cards per group** (more cards follow the hair more closely and cover the scalp better; groups with very many strands get about one card per 40 strands, up to 1200), **Rings** along a card, **Width** (how wide a card is made from the spread of its clump), **Strands per card** and **Strand thickness** (how fine or full the texture looks), the **Texture size** and **Switch size** (the screen size below which the groom shows the cards).
-3. Press **Build cards**. Pending edits are baked first, then the cards are made from the curves as they are now, saved in `Content/GroomBrush/Cards` (`SM_<groom>_GBCards_G<n>` and its textures per group) and added to the groom as a new LOD (the next free LOD, at most the 8th). The material is `M_GroomBrush_HairCards` (in `Content/GroomBrush/Materials`); every groom gets its own instance (`MI_<groom>_GBCards`) with the cards settings in the group *8 Cards and Tubes*: **Color Tint**, **Color Depth**, **Self Shadow**, **Coverage Boost** (the mip levels of thin strands average the coverage down), **Dither** (1: soft dithered edges, 0: a plain mask) and **Depth Offset**.
-4. Tick **Show the cards in the viewport** to look at them whatever the distance. **Remove cards** takes the LOD out of the groom again (the assets stay).
-5. **Use the painted colours** (off by default) puts the strand colours you painted with the Paint tool into the atlas and shows them. Without it the cards take the hair colour of the strands material; the **Card tint** multiplies it (white: the same colour as the strands). A groom whose strands are plain white (the default of many importers) counts as unpainted.
+2. Set **Cards per group** (more cards follow the hair more closely and cover the scalp better; groups with very many strands get about one card per 40 strands, up to 1200; a clump whose strands part, at a parting or a whorl, is made into two or more, so parted hair can get up to twice the planned number), **Rings** along a card, **Width** (how wide a card is made from the spread of its clump), **Strands per card** and **Strand thickness** (how fine or full the texture looks), the **Texture size** and **Switch size** (the screen size below which the groom shows the cards).
+3. **Card LODs** (1 by default) set to 2 or 3 also builds lighter cards for further away: every further level has about a third as many cards as the one before, wider, in one layer, with a smaller texture, and it switches in at about half the screen size of the level before. They are added as the next LODs of the groom (`SM_<groom>_GBCards_G<n>_Far1`, `_Far2`); **Remove cards** takes all of them out.
+4. Press **Build cards**. Pending edits are baked first, then the cards are made from the curves as they are now, saved in `Content/GroomBrush/Cards` (`SM_<groom>_GBCards_G<n>` and its textures per group) and added to the groom as a new LOD (the next free LOD, at most the 8th). The material is `M_GroomBrush_HairCards` (in `Content/GroomBrush/Materials`); every groom gets its own instance (`MI_<groom>_GBCards`) with the cards settings in the group *8 Cards and Tubes*: **Color Tint**, **Color Depth**, **Self Shadow**, **Strand Detail** (the strand lines along the cards, 0 to 2; 0: smooth cards), **Coverage Boost** (the mip levels of thin strands average the coverage down), **Dither** (1: soft dithered edges, 0: a plain mask) and **Depth Offset**.
+5. Tick **Show the cards in the viewport** to look at them whatever the distance. **Remove cards** takes the LOD out of the groom again (the assets stay).
+6. **Use the painted colours** (off by default) puts the strand colours you painted with the Paint tool into the atlas and shows them. Without it the cards take the hair colour of the strands material; the **Card tint** multiplies it (white: the same colour as the strands). A groom whose strands are plain white (the default of many importers) counts as unpainted.
 
 Good to know:
 
@@ -228,7 +359,7 @@ Good to know:
 * A groom with few cards on a dense scalp shows bare spots between the cards: raise **Cards per group** or **Width**.
 * Hair that grows out of the skin (stubble, short beards) is seen along its length: such clumps get a second card crossing the first, and short hair gets wider cards and fainter strands, so it does not show as single flakes. Very short stubble is still the weakest case for cards (MetaHuman itself uses a skin texture for stubble at a distance).
 * Save the groom asset after building (the groom is changed, the cards, textures and material are saved by Groom Brush itself). If you also build **tubes**, build the cards first: the cards switch in before the tubes.
-* A Blueprint with a **LOD Sync** component (MetaHuman) chooses the hair LOD by its own mapping and ignores the viewport switch: map a face LOD to the card LOD in the LOD Sync component to see the cards there.
+* A Blueprint with a **LOD Sync** component (MetaHuman) chooses the hair LOD by its own mapping. *Show the cards in the viewport* pauses the LOD Sync while it is ticked and starts it again when you untick it; nothing in the Blueprint or the level changes. In play the LOD Sync decides: map a face LOD to the card LOD there.
 * **Make textures for existing cards (experimental)** does the texture step of Unreal's card generator for cards the groom already has (made by Unreal's generator, by hand, or here): the strands of the groom are projected onto the cards and drawn into the UV layout of the card mesh, in the texture layout of the cards entry (card default, mesh default or card compact). The new textures are saved in `Content/GroomBrush/Cards` and the cards entry is pointed at them; the old textures stay as assets, so you can point the entry back in the groom's details. It works best on cards that are long strips following a clump (like the ones made here). Groups with thousands of very small cards, such as Unreal's finest card LODs, come out rough: check the result before you keep it. Set **Cards LOD** to the LOD to do (-1 does every LOD that has cards).
 * The cards are static geometry that Unreal deforms from the groom's guides the way it does for any hair cards; Groom Brush does not make simulation settings for them.
 
@@ -246,7 +377,7 @@ Good to know:
 
 * The tubes are **rigid**: they follow the head or the component, they do not simulate and they do not follow the strands when you brush later. After editing press **Rebuild tubes**. A groom that is bound to a MetaHuman skin keeps its binding; the tubes are attached the rigid way.
 * Save the groom asset after building (the groom is changed, the tube meshes and the material are saved by Groom Brush itself).
-* A Blueprint with a **LOD Sync** component (MetaHuman) chooses the hair LOD by its own mapping and ignores the viewport switch: map a face LOD to the tube LOD in the LOD Sync component to see the tubes there.
+* A Blueprint with a **LOD Sync** component (MetaHuman) chooses the hair LOD by its own mapping. *Show the tubes in the viewport* pauses the LOD Sync while it is ticked and starts it again when you untick it; nothing in the Blueprint or the level changes. In play the LOD Sync decides: map a face LOD to the tube LOD there.
 * Unreal allows eight LODs per hair group. A groom that has all eight gives its last LOD to the tubes.
 
 ### Combine grooms (Beta, added in version 0.3)
@@ -277,8 +408,8 @@ Good to know:
 * **The head:** a groom that has a binding asset says for which head it was made. A groom made for the same head as the base is used as it is. A groom made for another head, such as the MetaHuman template head of the grooms in the MetaHuman content (`SKM_Groom_Head_Legacy01`), is **fitted to the head of the base groom** first, the way MetaHuman fits its grooms: the strands are deformed from the template head to your head. The fitted copy keeps strands only (its cards and meshes LODs are left out). A groom without a binding asset is used as it is: it must have been made for the same head.
 * **Hiding in the viewport:** **Show the base hair (A)** hides or shows the whole hair of the target. Every hair group has a tick, and a group that is not ticked is hidden in the viewport (on the base hair and on the preview of an added groom) and left out of the new groom. Unreal has no switch for hiding a single hair group, so Groom Brush gives the strands of a hidden group a length of almost zero; the values come back when you tick the group again, press Clear, or combine.
 * **Preview:** as soon as you add a groom (with a target groom active), it is shown in the viewport on the head of the target, fitted if it needed fitting, so you see how it sits before you combine. The **Preview in the viewport** checkbox switches it off. The preview is not saved.
-* **Colours of cards and tubes:** the MetaHuman grooms keep a colour ramp from root to tip in their colour attribute (data for their material, not paint). Groom Brush recognises such ramps and gives cards and tubes the hair colour of the strands material instead, so they do not come out in rainbow colours. Hair you painted yourself keeps its colours.
-* **MetaHuman LOD Sync:** a MetaHuman Blueprint with a LOD Sync component picks the hair LOD itself and can switch a card or tube preview off again; map a face LOD to the card LOD there (see the cards section).
+* **Colours of cards and tubes:** the MetaHuman grooms keep a colour ramp from root to tip in their colour attribute (data for their material, not paint). Groom Brush recognises such ramps and gives cards and tubes the hair colour of the strands material instead, so they do not come out in rainbow colours. Hair you painted yourself keeps its colours. The melanin, redness, dye and grey amount of a MetaHuman hair material are read when the cards or tubes are built; build them again after changing the colour of that material.
+* **MetaHuman LOD Sync:** a MetaHuman Blueprint with a LOD Sync component picks the hair LOD itself in play; map a face LOD to the card LOD there (see the cards section). The card and tube preview switches pause it while they are ticked.
 * The cards and meshes entries of the added groups are copied with them (they are not made again). Material slots of the added groups that the base does not have are added to the new groom (a slot with the same name but another material gets the name of the other groom added).
 * Every hair group is drawn and simulated on its own: the more groups, the more it costs. Keep the number of groups small.
 * The other groom asset and the groom you added the groups to stay as they were: delete the new assets to undo.
@@ -302,58 +433,43 @@ Pick a preset in **HAIR MATERIAL** to create a physically based strand material 
 
 ## 12. Blueprint and Python
 
-The editor-only function library `GroomBrush` (category *GroomBrush*) can be called from Editor Utility Blueprints and Python: `ApplyBrushToGroom`, `CombGroom`, `SmoothGroom`, `ClumpGroomToGuides`, `AssignGroomClumpIDs`, `AddGroomRandomGuides`, `FillGroomSparseGuides`, `ResampleGroomGuides` and `GetGroomStats`. Brush defaults are stored in the project's editor config and can be changed in the Groom Brush settings.
+The editor-only function library `GroomBrush` (category *GroomBrush*) can be called from Editor Utility Blueprints and Python: `ApplyBrushToGroom`, `CombGroom`, `SmoothGroom`, `ClumpGroomToGuides`, `AssignGroomClumpIDs`, `AddGroomRandomGuides`, `FillGroomSparseGuides`, `ResampleGroomGuides`, `GetGroomStats`, `StyleGroomRegion` (styles one part of the hair: front, back, top, sides, left, right or all; one undo step) and `UndoLastGroomStyle`. Brush defaults are stored in the project's editor config and can be changed in the Groom Brush settings.
+
+### AI assistants (Unreal Engine 5.8 and later)
+
+Groom Brush gives Unreal's AI toolset registry its own tools, so the Unreal Assistant and MCP clients (Claude Code and others) can style the hair from a sentence. Unreal marks these engine features as experimental.
+
+1. **Edit > Plugins**: enable **Toolset Registry** and, for MCP clients, **Model Context Protocol**. Groom Brush works without them; then there are simply no AI tools. Restart the editor.
+2. For an MCP client, start the server: type `ModelContextProtocol.StartServer` in the console (or turn on *Auto Start Server* in the plugin's settings) and connect your client to it as Unreal's documentation describes.
+3. Open a level with a character that has hair and ask, for example, *"make the hair at the back clumpier"*, *"comb the hair back"*, *"give the top more volume"*, *"shorten the bangs a little"*, *"undo that"*, *"save the hair"*.
+
+| Part | Meaning |
+|---|---|
+| all, front, back, top, sides | the whole head, the bangs and forehead, the back of the head, the crown, both sides |
+| left, right | the character's own left and right |
+
+Changes: clump, smooth, comb back / forward / down / left / right, volume, flatten, longer, shorter, straighten, frizz, thin. The amount goes from a little to a lot.
+
+* Every change is one editor undo step (**Ctrl+Z**), also while the Groom Brush mode is open. A change made this way starts the brush's own stroke history again.
+* The groom asset is changed in memory; it is saved when you ask for it or save it yourself. The sample grooms inside engine plugins are not changed: duplicate them into your project first.
+* The parts are found from where the hair roots are, for a face that looks along +Y in the groom (MetaHuman and most grooms).
 
 ## 13. Tips and troubleshooting
 
 * **"Select an actor that has a groom component with a groom asset"**: select the actor in the level first, then press Activate Mode.
 * **Nothing changes under the brush**: check that *Guides* or *Strands* is ticked under CURVES, that the hair group is ticked, and that *Use mask* is not hiding the area. If a Groom Cache is assigned, tick *Ignore groom cache*.
+* **The brush ring is below the hair you see** (a hairstyle made for another head, for example a MetaHuman sample style on your character): Groom Brush moves the curves to where the hair is drawn, by the way the two heads stand. The log line "the hair was made for another head ... moved by" shows the shift. `GroomBrush.TransferOffset 0` switches it off.
 * **The hair moves in big pieces**: the groom has few guides. Use *Fill Sparse* or *Add Random Guides*, or edit *Strands* directly.
 * **Clump has no effect**: the groom needs guides to clump onto.
+* **Part does nothing**: it works while the cursor moves; drag along the line instead of clicking. Raise *Reach* if the roots are deeper than the brush gets.
 * **Slide and Add are Beta**: Slide is tested on bound MetaHuman grooms. Check the result and use Undo Stroke if it is not what you want.
 * **Zone moves nothing**: the brush must be over guides of a hair group that has at least two guides, the group must be ticked in the list, and the Into group (New zone or Into) must be set. A group is never emptied.
-* **The cards do not show in the viewport**: tick *Show the cards in the viewport*. A Blueprint with a LOD Sync component (MetaHuman) overrides the LOD, map a face LOD to the card LOD there.
-* **The tubes do not show in the viewport**: tick *Show the tubes in the viewport*. A Blueprint with a LOD Sync component (MetaHuman) overrides the LOD, map a face LOD to the tube LOD there.
+* **The cards do not show in the viewport**: tick *Show the cards in the viewport* (it works on MetaHuman characters too). In play a LOD Sync component (MetaHuman) picks the LOD, map a face LOD to the card LOD there.
+* **The tubes do not show in the viewport**: tick *Show the tubes in the viewport* (it works on MetaHuman characters too). In play a LOD Sync component (MetaHuman) picks the LOD, map a face LOD to the tube LOD there.
 * **The painted colour does not show**: press **Show paint on the hair** (the hair needs the Groom Brush hair material with *Use Groom Color* on). MetaHuman's own hair materials ignore the strand colour.
 * **Performance**: lower the brush radius, turn off *Live rebuild while dragging* and leave *Keep binding when roots unchanged* on.
 
-## 14. Release notes
-
-### 0.3.0 (Unreal Engine 5.8)
-
-* New **Combine grooms (Beta)**: builds one groom asset from the target groom and any number of other grooms (hair, eyebrows, eyelashes, moustache, beard, a bun, a fringe), picked from the grooms of your project folders (searched automatically), the MetaHuman sample grooms of the engine or the Content Browser. Grooms made for another head are fitted to the head of the target (with a fit check of the roots against the skin), every added groom shows in the viewport first, and the result gets its own binding, can be assigned to the target at once, and works with hair cards and tubes. Also: one-click face sets, group rename and reorder, part presets (no simulation for brows, lashes, fuzz; a hair colour for the added parts), recipes (save and load a combination) and a fit check of every hair group against the skin.
-* New **Hair cards (Beta)**: every clump of the ticked hair groups becomes a card (a flat strip), the strands of the clump are drawn into a texture atlas (coverage, hair parameters, colour), and the strips are added to the groom as an extra LOD (Unreal's Cards geometry) with their own hair material. Cards per group, rings, width, strands per card, strand thickness, texture size, the screen size of the switch, painted strand colours in the atlas, a card colour, remove and rebuild, and a viewport preview of the card LOD. Everything runs inside the editor. The atlas has coverage, depth, tangent, hair parameters and colour planes, and **Make textures for existing cards** draws such an atlas for cards the groom already has (experimental).
-* **Hair cards made like Unreal's (the MetaHuman card LODs as the reference):** tiles drawn the way Unreal's card generator draws them (neat strands, dense to sparse tiles, flyaways), the compact texture layout on a 4096 atlas (2048 for small groups), cards that lie in the layer of the hair and do not fan out, rings by length and curvature, up to 1200 cards per group. New console command `GroomBrush.ForceLOD <lod> [component]` to compare LODs in the viewport.
-* **Hair cards: texture tiles and layers.** The cards of a group share large strand textures drawn from typical clumps (**Texture tiles**, much finer strands), longer hair gets an inner layer of cards that hides the scalp (**Layers**), and the hairline is uneven and soft.
-* **Hair cards and tube hair get a real hair material and better textures:** the new `M_GroomBrush_HairCards` uses the melanin hair model of the strands material on the atlas (root to tip, a shade per strand, highlights, dye), a dithered coverage mask, a depth offset, **Color Depth** and **Self Shadow**; cards and tubes follow the strands' colour (also when a preset or slider changes). The atlas strands are finer, taper and fade at both ends, lean their own way and fill the whole card; dense groups get more cards, clumps of hair growing out of the skin get crossed cards. Tubes get a shared strand texture (strands, gaps, broken up tips). *Use the painted colours* is off by default for cards and tubes.
-* New **Tube hair (Beta)**: every clump of the ticked hair groups becomes a tube; the tubes are saved as static meshes and added to the groom as an extra LOD (Unreal's Meshes geometry) for hair seen from far away. Tubes per group, corners, rings, thickness, tip size, the screen size of the switch, painted strand colours carried into the tubes, a tube colour, remove and rebuild, and a viewport preview of the tube LOD.
-* New **Paint (Beta)** tool: paint the colour and the roughness of the strands into the groom (root to tip gradient, eyedropper on key I, fill and clear). The values are stored with the groom asset. The Groom Brush hair material can show them (*Use Groom Color*, new *Use Groom Roughness*).
-* New **Simulation** section: the hair physics of each hair group (gravity, wind, air drag, stiffness and damping, thickness, density, sub steps, iterations), starting points (Stiff, Soft, Ponytail, Loose curls), **a root to tip gradient of the simulation strength** (root strength, tip strength, curve), copy to the other groups, with Undo.
-* The hair group list no longer runs over the Zone buttons.
-
-### 0.2.1
-
-* **Unreal Engine 5.6, 5.7 and 5.8**: one source package per engine version, the same plugin and the same results on each. Brush calculations run at the same speed on all of them; the engine rebuild after a stroke is about twice as fast on 5.8 as on 5.6 and 5.7 for grooms with cards.
-* **Panel in work order**: Target, Tool, Brush (with its four presets), Tool options, Curves, Symmetry and Hair groups come first, the sections you use now and then (Selection mask, Groom actions, Hair material, Update, Display, Shortcuts) follow. Every section folds by clicking its header, the state is kept while the editor runs. Picking the Mask tool opens the Selection mask, picking Zone opens the Hair groups. The bar at the bottom starts with Undo Stroke and Redo; Bake to Asset is the wide blue button at its end.
-* New hair material preset **Caramel Brown**: soft, silky light brown with a rosy warmth, a few sun streaks and honey ends.
-* Undo and Redo: on 5.6 and 5.7 going back to a state you have been in is restored from the cache at once.
-* On 5.6 the groom asset keeps one description (Unreal's own editing API does too): the curves are in the asset from every stroke on, so Bake to Asset has nothing left to do and Reload reads the current curves. Duplicate the asset first, as always.
-
-### 0.2.0
-
-* New **Zone (Beta)** tool: moves hair into its own hair group so that the group can have its own simulation. Per-group *Sim* switch, *Into* / *Back* / *Merge*, full Undo (see *Simulation zones*).
-* Viewport hotkeys: hold **B**, **N** or **M** and move the mouse to change radius, strength or falloff; **-** **=**, **;** **'**, **,** **.** step strength, falloff and tip weight.
-* The selection mask is drawn in red, so it no longer looks like the editor's yellow selection.
-* Faster rebuilds: the groom is rebuilt once per commit (a bake rebuilt it twice, a groom with several clump IDs per strand once more).
-* Bound grooms (MetaHuman hair): Slide no longer rebuilds the binding after every stroke, and Thin, Add and Zone rebuild it in the background. The editor no longer stands still for seconds after these tools.
-* Undo and Redo are quicker on grooms with cards, and a state you return to a second time is restored from the cache.
-* The first stroke no longer pauses: the curve boxes and the scalp collision grid are built when the groom is loaded.
-
-### 0.1.0
-
-First release.
-
-## 15. License
+## 14. License
 
 Groom Brush is commercial software, distributed through Fab under the Fab license.
 
