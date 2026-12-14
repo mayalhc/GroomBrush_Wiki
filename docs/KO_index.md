@@ -4,15 +4,15 @@
 
 Groom Brush는 **언리얼 엔진 레벨 에디터 뷰포트 안에서** 그룸(Groom) 에셋의 헤어 곡선을 브러시로 빗고, 매끄럽게 하고, 자르고, 뭉치고, 들어 올리고, 컬을 만들 수 있게 해 주는 플러그인입니다. Blender의 헤어 브러시와 비슷하게 동작합니다. 선택 마스크, 대칭, 그룸 전체 작업(클럼프, 클럼프 ID, 가이드), 헤어 칠하기, 헤어 그룹별 시뮬레이션 설정, 헤어 카드와 튜브 헤어 LOD, 그룸 합치기, 물리 기반 헤어 머티리얼과 색상 프리셋도 제공합니다.
 
-<a href="assets/viewport.jpg"><img src="assets/viewport.jpg" alt="언리얼 엔진 5.8 뷰포트의 Groom Brush"></a>
+<a href="../assets/viewport_ko.jpg"><img src="../assets/viewport_ko.jpg" alt="언리얼 엔진 5.9 뷰포트의 Groom Brush"></a>
 
-*언리얼 엔진 5.8 에디터 캡처입니다. 이 가이드의 그림은 플러그인을 실제로 캡처한 화면을 편집한 것이고, 그림 속 설명 글자는 나중에 추가했습니다.*
+*언리얼 엔진 5.9 에디터 캡처입니다. 이 가이드의 그림은 플러그인을 실제로 캡처한 화면을 편집한 것이고, 그림 속 설명 글자는 나중에 추가했습니다.*
 
 Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chamiseul%20Studio%20Ci)가 판매합니다. 이 가이드는 플러그인 안에도 `Docs/GroomBrush_Guide.md`로 들어 있습니다(영문).
 
 ## 릴리즈 노트
 
-### 0.4.0 (언리얼 엔진 5.8)
+### 0.4.0 (언리얼 엔진 5.9 · 5.8 · 5.7 · 5.6)
 
 * **AI 어시스턴트에게 헤어 스타일링 부탁하기** (언리얼 엔진 5.8 이상): "뒷머리를 더 뭉쳐 줘", "뒤로 빗어 줘", "윗머리에 볼륨 좀 더". Unreal Assistant와 MCP 클라이언트(Claude Code 등)에 Groom Brush 도구가 생기며, 요청 하나가 Ctrl+Z 한 단계입니다(*AI 어시스턴트* 참고).
 * **헤어 카드 거리별 LOD**: **카드 LOD 단계**를 2나 3으로 하면 더 먼 거리용의 가벼운 카드도 만듭니다(*헤어 카드* 참고).
@@ -85,7 +85,7 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 | | |
 |---|---|
-| 엔진 | 언리얼 엔진 **5.8** 전용 |
+| 엔진 | 언리얼 엔진 **5.9** (5.8 · 5.7 · 5.6도 지원, 엔진 버전별로 내려받기) |
 | 플랫폼 | Windows 64비트, 에디터 전용 (패키징된 게임에는 아무것도 추가되지 않습니다) |
 | 필요한 플러그인 | **Groom** (플러그인 이름 `HairStrands`). Groom Brush를 켜면 자동으로 함께 켜집니다. |
 | 콘텐츠 | 레벨의 Groom Component가 쓰는 Groom 에셋(스트랜드 방식 헤어). 예: MetaHuman 헤어나 직접 만든 그룸 |
@@ -100,19 +100,30 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 ## 3. 빠른 시작
 
-1. 레벨에 Groom Component가 있는 액터(예: MetaHuman)를 두고 **선택**합니다.
-2. 레벨 에디터 툴바의 **Groom Brush** 버튼을 누르거나 **Window > Groom Brush**를 엽니다. Groom Brush 패널이 열립니다.
-3. **Activate Mode**를 누릅니다. 이제 뷰포트에서 선택한 도구로 헤어를 칠할 수 있습니다.
-4. 도구를 고르고(키 **1-9**, 마스크는 **0**, Grab·Twist·Part·Hair Tie는 **Shift+1 ... 4**), Radius와 Strength를 정한 뒤 헤어 위를 드래그합니다. 브러시 아래의 곡선이 선으로 그려지므로 한 번의 스트로크가 무엇을 바꾸는지 정확히 볼 수 있습니다.
-5. 같은 액터의 다른 그룸 컴포넌트(머리카락, 수염, 눈썹 등)는 **<**, **>** 버튼으로 바꿉니다.
-6. 마음에 들면 **Bake to Asset**을 누르고, 콘텐츠 브라우저에서 Groom 에셋을 저장합니다.
+<a href="../assets/quickstart_ko.jpg"><img src="../assets/quickstart_ko.jpg" alt="에디터에서 따라 하는 여섯 단계"></a>
+
+**처음이라면 그림의 번호를 그대로 따라 하세요.**
+
+1. 레벨에서 **캐릭터를 클릭**합니다. Groom Component가 있는 액터면 됩니다(예: MetaHuman).
+2. **Groom Brush** 버튼(플레이 버튼 옆의 연필)을 누르거나 **창 > Groom Brush**를 엽니다. 패널이 열립니다.
+3. **모드 켜기**(Activate Mode)를 누릅니다. 패널 위쪽에 *모드 켜짐*이 표시됩니다.
+4. **도구를 고릅니다.** 처음에는 **1 빗기**(Comb)로 시작하세요.
+5. 마우스를 머리 위로 올리면 원(브러시)이 나타납니다. **왼쪽 버튼을 누른 채 끕니다.** 바뀌는 곡선이 선으로 보입니다. 오른쪽 버튼은 시점만 움직입니다.
+6. 마음에 들면 **베이크**(Bake to Asset)를 누르고, 콘텐츠 브라우저에서 그룸 에셋을 저장합니다.
+
+| 하고 싶은 것 | 방법 |
+|---|---|
+| 되돌리기 | **Ctrl + Z** 또는 패널 아래의 **획 되돌리기** |
+| 브러시 크게 · 작게 | **[** 와 **]** |
+| 세게 · 약하게 | **-** 와 **=** |
+| 머리 대신 수염 · 눈썹 편집 | *대상* 아래의 **<**, **>** 버튼 |
 
 !!! warning "백업하세요"
     Groom Brush는 복사본이 아니라 그룸 에셋 자체를 수정합니다. 시작하기 전에 그룸 에셋을 복제하거나 프로젝트를 버전 관리 하에 두세요. **Undo Stroke**는 모드가 켜져 있는 동안 마지막 스트로크 이전의 곡선으로 되돌립니다.
 
 **언어:** 패널 오른쪽 위의 버튼으로 패널과 뷰포트 글자를 영어(기본)와 한국어 사이에서 바꿉니다. 선택은 기억됩니다.
 
-<a href="assets/panel.jpg"><img src="assets/panel.jpg" alt="Groom Brush 패널"></a>
+<a href="../assets/panel_ko.jpg"><img src="../assets/panel_ko.jpg" alt="Groom Brush 패널"></a>
 
 ### 패널 구성 (위에서 아래로)
 
@@ -156,7 +167,7 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 ## 5. 도구
 
-<a href="assets/tools.jpg"><img src="assets/tools.jpg" alt="브러시들"></a>
+<a href="../assets/tools_ko.jpg"><img src="../assets/tools_ko.jpg" alt="자르기, 곧게, 숱치기, 심기"></a>
 
 | 도구 | 하는 일 |
 |---|---|
@@ -183,17 +194,21 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 각 도구의 옵션은 패널의 **TOOL OPTIONS** 영역에 나타납니다.
 
-<a href="assets/new_tools.jpg"><img src="assets/new_tools.jpg" alt="Frizz 컬, Puff, Add"></a>
+<a href="../assets/new_tools_ko.jpg"><img src="../assets/new_tools_ko.jpg" alt="컬, 꼬불, 볼륨, 뭉치기"></a>
+
+<a href="../assets/brushes_040_ko.jpg"><img src="../assets/brushes_040_ko.jpg" alt="잡기, 비틀기, 가르마, 칠하기의 전과 후"></a>
 
 ### 머리끈 (0.4 추가)
 
 머리카락을 포니테일, 양갈래, 반묶음, 똥머리, 땋은 머리로 묶고 머리에 끈을 달아 줍니다.
 
-<a href="assets/hair_tie_ko.jpg"><img src="assets/hair_tie_ko.jpg" alt="머리끈: 낮은·높은 포니테일, 양갈래, 반묶음, 똥머리와 묶음 강도"></a>
+<a href="../assets/hair_tie_ko.jpg"><img src="../assets/hair_tie_ko.jpg" alt="머리끈: 낮은·높은 포니테일, 양갈래, 반묶음, 똥머리와 묶음 강도"></a>
 
-<a href="assets/hair_tie_sim_ko.jpg"><img src="assets/hair_tie_sim_ko.jpg" alt="시뮬레이션 중인 포니테일: 고정 없이 흘러내림, 고정하면 끈에 유지"></a>
+<a href="../assets/braids_ko.jpg"><img src="../assets/braids_ko.jpg" alt="땋기, 양쪽 땋기, 납작 꼬임, 꽈배기"></a>
 
-<a href="assets/hair_tie_panel_ko.jpg"><img src="assets/hair_tie_panel_ko.jpg" alt="패널의 머리끈 옵션" width="420"></a>
+<a href="../assets/hair_tie_sim_ko.jpg"><img src="../assets/hair_tie_sim_ko.jpg" alt="시뮬레이션 중인 포니테일: 고정 없이 흘러내림, 고정하면 끈에 유지"></a>
+
+<a href="../assets/hair_tie_panel_ko.jpg"><img src="../assets/hair_tie_panel_ko.jpg" alt="패널의 머리끈 옵션" width="420"></a>
 
 **세 단계면 끝납니다**
 
@@ -237,6 +252,8 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 ## 6. 브러시 설정
 
+<a href="../assets/panel_brush_ko.png"><img src="../assets/panel_brush_ko.png" alt="패널의 브러시 섹션" width="420"></a>
+
 * **Radius**(cm), **Strength**, **Falloff**, **Tip Weight**가 브러시를 정합니다. 패널에 Falloff 미리보기가 그려집니다.
 * **Presets**: Soft, Sharp, Tips Only, Reset은 브러시 값만 바꾸고 그룸은 바꾸지 않습니다.
 * **Front side only**와 **Front depth**는 스트로크를 그룸의 보이는 쪽에만 적용해서 가려진 뒤쪽은 건드리지 않습니다.
@@ -244,7 +261,7 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 * **빠른 스트로크**: 커서를 빠르게 움직이면 두 마우스 위치 사이를 헤어 표면을 따라 채워서, 자르기·빗기·칠하기가 머리카락을 건너뛰지 않습니다.
 * **Scalp collision**과 **Skin offset**: 어떤 브러시도 헤어를 머리 속으로 밀어 넣지 않습니다. 피부 아래로 들어갈 점은 설정한 오프셋만큼 피부 위로 되돌려 놓습니다. 이미 피부 아래에 있던 헤어는 그대로 둡니다.
 
-<a href="assets/scalp_collision.jpg"><img src="assets/scalp_collision.jpg" alt="두피 충돌"></a>
+<a href="../assets/scalp_collision_ko.jpg"><img src="../assets/scalp_collision_ko.jpg" alt="두피 충돌"></a>
 
 ### 곡선: 가이드와 스트랜드
 
@@ -265,11 +282,15 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 ## 7. 대칭
 
+<a href="../assets/panel_symmetry_ko.png"><img src="../assets/panel_symmetry_ko.png" alt="패널의 대칭 섹션" width="420"></a>
+
 **Symmetry**를 켜고 **X**, **Y**, **Z** 중 원하는 축을 체크합니다. 모든 스트로크가 켜진 평면을 기준으로 대칭 복제되어 가이드와 스트랜드에 함께 적용됩니다. 축 2개면 복사본 3개, 3개면 7개가 됩니다. 평면은 그룸 원점(MetaHuman 그룸에서는 머리 중앙)이나 그룸 경계의 중심을 지나게 할 수 있습니다. *Show planes*는 평면과 대칭 브러시를 뷰포트에 그립니다.
 
-<a href="assets/symmetry.jpg"><img src="assets/symmetry.jpg" alt="대칭"></a>
+<a href="../assets/symmetry_ko.jpg"><img src="../assets/symmetry_ko.jpg" alt="대칭"></a>
 
 ## 8. 선택 마스크
+
+<a href="../assets/panel_mask_ko.png"><img src="../assets/panel_mask_ko.png" alt="패널의 선택 마스크 섹션" width="420"></a>
 
 마스크는 Blender의 Selection Paint처럼 다른 도구가 수정할 수 있는 헤어를 제한합니다.
 
@@ -277,9 +298,11 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 * **Invert**, **Protect All**, **Clear Mask**, **Grow**, **Shrink**, **Smooth**, **Whole Clumps**, **By Length**로 선택 영역을 다듬습니다.
 * **Use mask**는 제한을 켜고 끄고, **Show mask**와 **X-ray**는 선택 영역을 그리며, **Keep between sessions**는 마스크를 프로젝트의 `Saved/GroomBrush/Masks`에 저장합니다. 마스크는 그룸 에셋에 기록되지 않습니다.
 
-<a href="assets/mask.jpg"><img src="assets/mask.jpg" alt="선택 마스크"></a>
+<a href="../assets/mask_ko.jpg"><img src="../assets/mask_ko.jpg" alt="선택 마스크"></a>
 
 ## 9. 그룸 액션
+
+<a href="../assets/panel_actions_ko.png"><img src="../assets/panel_actions_ko.png" alt="패널의 그룸 작업 섹션" width="420"></a>
 
 액션은 그룸 전체에 작용하며 **Undo Stroke**로 되돌릴 수 있습니다.
 
@@ -289,7 +312,7 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 * **가이드를 스트랜드로 (Guides to Strands)** (0.4 추가): 체크한 헤어 그룹의 가이드로 스트랜드를 만듭니다(Guide 도구의 반대). **가이드당 가닥 수** 1은 가이드마다 똑같은 가닥 하나를, 그보다 크면 가이드 뿌리에서 **퍼짐 범위**(cm) 안에 가닥을 더 심고 끝으로 갈수록 가이드에 모입니다. 굵기와 색은 가장 가까운 스트랜드를 따르고(그룹에 스트랜드가 없으면 가는 기본 굵기), 선택 마스크를 칠했으면 그 가이드만 씁니다. 가이드는 남습니다.
 * **Show all guides**는 체크된 헤어 그룹의 모든 가이드를 그립니다. 언리얼은 가이드를 렌더링하지 않으므로 이것이 가이드를 보는 유일한 방법입니다.
 
-<a href="assets/groom_actions.jpg"><img src="assets/groom_actions.jpg" alt="그룸 액션"></a>
+<a href="../assets/groom_actions_ko.jpg"><img src="../assets/groom_actions_ko.jpg" alt="머리와 모든 가이드"></a>
 
 ### 시뮬레이션 영역 (Beta, 버전 0.2에서 추가)
 
@@ -339,6 +362,10 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 ### 헤어 카드 (Beta, 버전 0.3에서 추가)
 
+<a href="../assets/cards_tubes_ko.jpg"><img src="../assets/cards_tubes_ko.jpg" alt="스트랜드, 헤어 카드, 튜브 헤어"></a>
+
+<a href="../assets/panel_cards_ko.png"><img src="../assets/panel_cards_ko.png" alt="패널의 헤어 카드 섹션" width="420"></a>
+
 **헤어 카드**는 먼 거리용의 가벼운 헤어를 에디터 안에서 만듭니다. 파이썬도, 외부 도구도, 설치도 필요 없습니다. 체크된 헤어 그룹의 클럼프 하나하나가 클럼프 가운데를 따라가는 평평한 띠 하나가 되고, 띠의 폭은 클럼프만큼입니다. 클럼프의 가닥은 텍스처 아틀라스의 그 띠 자리에 그려집니다. 가닥은 가늘고, 끝으로 갈수록 더 가늘어지며, 뿌리에서는 서서히 나타나고(부드러운 헤어라인) 끝에서는 사라집니다. 가닥마다 굵기와 진하기가 조금씩 다르고 각자 다른 방향으로 살짝 기울어서(하이라이트가 가닥 단위로 쪼개집니다), 겹치는 곳에서는 커버리지가 쌓입니다. 클럼프의 가닥이 **Strands per card**보다 적으면 그 사이에 가닥을 더 만들어 카드 폭 전체에 펼칩니다. 가닥마다 시작 위치가 조금씩 달라서 헤어라인은 카드의 곧은 끝선이 아니라 고르지 않은 선이 됩니다.
 
 **Texture tiles**(기본 24)는 MetaHuman 그룸의 카드가 만들어지는 방식을 따릅니다(언리얼의 카드 생성기: 4096 아틀라스에 폭 512픽셀 타일 약 20개를 카드 약 2000장이 나눠 씀). 그룹의 카드들은 큰 가닥 텍스처 몇 장을 함께 쓰며, 타일 하나는 그룹의 대표 클럼프 하나에서 나옵니다: 가닥 수, 끝으로 갈수록 모이는 정도, 가닥이 얼마나 크고 자주 물결치는지, 짧은 가닥이 얼마나 짧은지. 이 값으로 언리얼처럼 타일을 그립니다: 뿌리에서 끝까지 정돈된 가닥, 가운데가 빽빽하고, 길이가 제각각 끝나며, 잔머리가 조금 섞이고, 선명하며 거의 불투명합니다. 빽빽한 타일은 헤어 몸통에, 성긴 타일은 바깥쪽에 쓰입니다. 카드마다 자기 클럼프와 가장 비슷한 타일을 쓰고, 한 장 걸러 좌우가 뒤집힙니다. 텍스처는 언리얼의 compact 레이아웃(탄젠트와 좌표 텍스처, 커버리지·깊이·시드 텍스처, 마스크 압축)을 써서 4096 아틀라스에서 전체 레이아웃의 약 4분의 1 메모리입니다. 가닥 3000개 미만인 그룹(눈썹, 속눈썹)은 최대 2048입니다. 타일을 0으로 하면 카드마다 자기 칸을 씁니다. 아틀라스에 칠한 색을 넣으려면 그래야 하므로, 그 경우 타일은 자동으로 꺼집니다.
@@ -371,6 +398,8 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 ### 튜브 헤어 (Beta, 버전 0.3에서 추가)
 
+<a href="../assets/panel_tubes_ko.png"><img src="../assets/panel_tubes_ko.png" alt="패널의 튜브 헤어 섹션" width="420"></a>
+
 **튜브 헤어**는 먼 거리용의 아주 가벼운 헤어를 만듭니다. 체크된 헤어 그룹의 클럼프 하나하나가 클럼프 가운데를 따라가는 닫힌 튜브 하나가 되고, 굵기는 클럼프만큼이며 끝으로 갈수록 가늘어집니다. 튜브는 카드와 같은 헤어 머티리얼과, 모든 그룸이 함께 쓰도록 한 번만 만드는 가닥 텍스처(`Content/GroomBrush/Cards`의 `T_GroomBrushTubeStrands_*`)를 씁니다. 튜브마다 살짝 물결치는 가닥, 그 사이의 어두운 틈, 길이가 제각각인 가닥으로 흩어지는 끝이 스트랜드 머티리얼의 머리색으로 보입니다. 튜브는 헤어 그룹마다 스태틱 메시로 저장되어 그룸의 추가 **LOD**(언리얼의 *Meshes* 지오메트리)로 쓰이므로, 그룸이 화면에서 작아지면 엔진이 알아서 바꿉니다.
 
 1. 튜브를 만들 헤어 그룹을 체크합니다(*Hair groups* 참고). **Tube hair (Beta)**를 엽니다.
@@ -387,6 +416,10 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 * 언리얼은 헤어 그룹마다 LOD를 8개까지 허용합니다. 8개를 다 가진 그룸은 마지막 LOD를 튜브에 내줍니다.
 
 ### 그룸 합치기 (Beta, 버전 0.3에서 추가)
+
+<a href="../assets/combine_ko.jpg"><img src="../assets/combine_ko.jpg" alt="머리만, 그리고 눈썹·속눈썹·수염을 더한 모습"></a>
+
+<a href="../assets/panel_combine_ko.png"><img src="../assets/panel_combine_ko.png" alt="패널의 그룸 합치기 섹션" width="420"></a>
 
 **Combine grooms**는 다른 그룸 에셋의 헤어 그룹을 지금 수정 중인 그룸의 복사본에 넣어서, 기본 헤어와 추가 부위(앞머리, 수염, 번, 추가 레이어)가 그룸 에셋 하나에 들어가게 합니다. 어느 그룸도 바뀌지 않고, 결과는 기본 그룸 옆의 새 에셋입니다.
 
@@ -423,9 +456,11 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 ## 10. 헤어 머티리얼 (Beta)
 
+<a href="../assets/panel_material_ko.png"><img src="../assets/panel_material_ko.png" alt="패널의 헤어 머티리얼 섹션" width="420"></a>
+
 **HAIR MATERIAL**에서 프리셋을 고르면 체크된 헤어 그룹에 물리 기반 스트랜드 머티리얼 인스턴스가 만들어집니다. 프리셋에는 Jet Black, Chestnut, Caramel Brown, Golden Blonde, Platinum, Copper Red, Silver Grey, Pastel Pink, Ash Blue 등이 있습니다.
 
-<a href="assets/hair_material.jpg"><img src="assets/hair_material.jpg" alt="헤어 머티리얼 프리셋"></a>
+<a href="../assets/hair_material_ko.jpg"><img src="../assets/hair_material_ko.jpg" alt="헤어 머티리얼 프리셋"></a>
 
 * 머티리얼 인스턴스는 프로젝트의 `/Game/GroomBrush/Materials/Instances`에 `MI_<그룸이름>_GroomBrushHair`로 저장됩니다.
 * 슬라이더: 멜라닌, 붉은기, 거칠기, 흰 머리, 뿌리와 끝 음영, 하이라이트, 클럼프별 변화, 염색 강도와 옴브레, 스페큘러, 백릿, 앰비언트 오클루전.
@@ -435,7 +470,7 @@ Groom Brush는 Fab에서 [Chamiseul Studio Ci](https://www.fab.com/sellers/Chami
 
 ## 11. 어떤 스트랜드 그룸에서도 동작
 
-<a href="assets/any_groom.jpg"><img src="assets/any_groom.jpg" alt="서로 다른 그룸 6종"></a>
+<a href="../assets/any_groom_ko.jpg"><img src="../assets/any_groom_ko.jpg" alt="서로 다른 그룸 6종"></a>
 
 ## 12. 블루프린트와 파이썬
 

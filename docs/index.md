@@ -4,15 +4,15 @@
 
 Groom Brush lets you comb, smooth, cut, clump, lift, curl and otherwise reshape the hair curves of a Groom asset **directly in the Unreal Engine level editor viewport**, with brushes, the way the hair brushes work in Blender. It also gives you a selection mask, symmetry, groom-wide actions (clumping, clump IDs, guides), hair painting, per-group simulation settings, hair cards and tube hair LODs, combining grooms and a physically based hair material with colour presets.
 
-<a href="assets/viewport.jpg"><img src="assets/viewport.jpg" alt="Groom Brush in the Unreal Engine 5.8 viewport"></a>
+<a href="assets/viewport.jpg"><img src="assets/viewport.jpg" alt="Groom Brush in the Unreal Engine 5.9 viewport"></a>
 
-*Unreal Engine 5.8 editor captures. The pictures in this guide are composed from real captures of the plugin; the captions in the pictures were added afterwards.*
+*Unreal Engine 5.9 editor captures. The pictures in this guide are composed from real captures of the plugin; the captions in the pictures were added afterwards.*
 
 Groom Brush is sold on Fab by [Chamiseul Studio Ci](https://www.fab.com/sellers/Chamiseul%20Studio%20Ci). This guide is also included in the plugin as `Docs/GroomBrush_Guide.md`.
 
 ## Release notes
 
-### 0.4.0 (Unreal Engine 5.8)
+### 0.4.0 (Unreal Engine 5.9, 5.8, 5.7 and 5.6)
 
 * **Ask an AI assistant to style the hair** (Unreal Engine 5.8 and later): "make the hair at the back clumpier", "comb it back", "a bit more volume on top". The Unreal Assistant and MCP clients (Claude Code and others) get Groom Brush tools; one request is one Ctrl+Z step (see *AI assistants*).
 * **Distance LODs for hair cards**: *Card LODs* 2 or 3 also builds lighter cards for further away (see *Hair cards*).
@@ -79,7 +79,7 @@ First release.
 
 | | |
 |---|---|
-| Engine | Unreal Engine 5.8 |
+| Engine | Unreal Engine **5.9** (also 5.8, 5.7 and 5.6; one download per engine version) |
 | Platform | Windows 64-bit, editor only (nothing is added to packaged games) |
 | Required plugin | **Groom** (plugin name `HairStrands`). It is enabled automatically together with Groom Brush. |
 | Content | A Groom Asset (strand based hair) used by a Groom Component in your level, for example MetaHuman hair or your own grooms. |
@@ -94,12 +94,23 @@ A groom does not need a binding. If the groom has a Groom Binding, Groom Brush u
 
 ## 3. Quick start
 
-1. Place an actor with a Groom Component in the level (for example a MetaHuman) and **select it**.
-2. Click the **Groom Brush** button in the level editor toolbar, or open **Window > Groom Brush**. The Groom Brush panel opens.
-3. Press **Activate Mode**. The viewport now paints hair with the selected tool.
-4. Pick a tool (keys **1-9**, **0** for the mask, **Shift+1 ... 4** for Grab, Twist, Part and Hair Tie), set Radius and Strength, and drag over the hair. The curves under the brush are drawn as lines, so you see exactly what a stroke changes.
-5. Work on a different groom component of the same actor (hair, beard, eyebrows ...) with the **<** and **>** buttons.
-6. When you are happy press **Bake to Asset**, then save the Groom Asset in the Content Browser.
+<a href="assets/quickstart.jpg"><img src="assets/quickstart.jpg" alt="The six steps in the editor, numbered"></a>
+
+**First time? Follow the numbers in the picture.**
+
+1. **Click your character** in the level. Any actor with a Groom Component works, for example a MetaHuman.
+2. Press the **Groom Brush** button (the pencil next to the Play buttons), or open **Window > Groom Brush**. The panel opens.
+3. Press **Activate Mode**. The top of the panel now says *MODE ACTIVE*.
+4. **Pick a tool.** Start with **1 Comb**.
+5. Move the mouse over the hair: a circle (the brush) appears. **Hold the left button and drag.** The curves you are changing are drawn as lines. The right mouse button only moves the view.
+6. Happy with it? Press **Bake to Asset**, then save the groom asset in the Content Browser.
+
+| I want to | Do this |
+|---|---|
+| Undo | **Ctrl + Z**, or **Undo Stroke** at the bottom of the panel |
+| Make the brush bigger or smaller | **[** and **]** |
+| Make it stronger or softer | **-** and **=** |
+| Edit the beard or eyebrows instead of the hair | The **<** and **>** buttons under *Target* |
 
 !!! warning "Make a backup"
     Groom Brush edits the groom asset itself, not a copy. Duplicate the groom asset (or keep your project under version control) before you start. **Undo Stroke** restores the curves from before the last stroke while the mode is active.
@@ -150,7 +161,7 @@ The panel follows the order of the work. Click the header of a section to fold o
 
 ## 5. Tools
 
-<a href="assets/tools.jpg"><img src="assets/tools.jpg" alt="The brushes"></a>
+<a href="assets/tools.jpg"><img src="assets/tools.jpg" alt="Cut, straighten, thin and add"></a>
 
 | Tool | What it does |
 |---|---|
@@ -177,13 +188,17 @@ The panel follows the order of the work. Click the header of a section to fold o
 
 Each tool shows its own options in the **TOOL OPTIONS** section of the panel.
 
-<a href="assets/new_tools.jpg"><img src="assets/new_tools.jpg" alt="Frizz curls, Puff and Add"></a>
+<a href="assets/new_tools.jpg"><img src="assets/new_tools.jpg" alt="Curl, kink, puff and clump"></a>
+
+<a href="assets/brushes_040.jpg"><img src="assets/brushes_040.jpg" alt="Grab, twist, part and paint, before and after"></a>
 
 ### Hair tie (new in 0.4)
 
 Ties the hair into a ponytail, twin tails, a half-up, a bun or a braid, with a band on the head.
 
 <a href="assets/hair_tie.jpg"><img src="assets/hair_tie.jpg" alt="Hair tie: low and high ponytail, twin tails, half up, bun and tie strength"></a>
+
+<a href="assets/braids.jpg"><img src="assets/braids.jpg" alt="Braid, twin braids, flat twist and rope"></a>
 
 <a href="assets/hair_tie_sim.jpg"><img src="assets/hair_tie_sim.jpg" alt="A ponytail in the hair simulation: falling without the hold, in its tie with it"></a>
 
@@ -231,6 +246,8 @@ Good to know
 
 ## 6. Brush settings
 
+<a href="assets/panel_brush.png"><img src="assets/panel_brush.png" alt="The BRUSH section of the panel" width="420"></a>
+
 * **Radius** (cm), **Strength**, **Falloff** and **Tip Weight** shape the brush. A preview of the falloff is drawn in the panel.
 * **Presets**: Soft, Sharp, Tips Only and Reset change only the brush values, never the groom.
 * **Front side only** and **Front depth** keep a stroke on the visible side of the groom so the hidden back is untouched.
@@ -259,11 +276,15 @@ Good to know
 
 ## 7. Symmetry
 
+<a href="assets/panel_symmetry.png"><img src="assets/panel_symmetry.png" alt="The SYMMETRY section of the panel" width="420"></a>
+
 Turn on **Symmetry** and tick **X**, **Y** and/or **Z**. Every stroke is repeated mirrored across the enabled planes, on guides and strands. Two axes make three copies, three axes make seven. The planes can pass through the groom origin (the middle of the head for a MetaHuman groom) or through the centre of the groom's bounds. *Show planes* draws the planes and the mirrored brushes in the viewport.
 
 <a href="assets/symmetry.jpg"><img src="assets/symmetry.jpg" alt="Symmetry"></a>
 
 ## 8. Selection mask
+
+<a href="assets/panel_mask.png"><img src="assets/panel_mask.png" alt="The SELECTION MASK section of the panel" width="420"></a>
 
 The mask works like Selection Paint in Blender: it limits which hair the other tools may change.
 
@@ -275,6 +296,8 @@ The mask works like Selection Paint in Blender: it limits which hair the other t
 
 ## 9. Groom actions
 
+<a href="assets/panel_actions.png"><img src="assets/panel_actions.png" alt="The GROOM ACTIONS section of the panel" width="420"></a>
+
 Actions work on the whole groom and can be undone with **Undo Stroke**.
 
 * **Clump Strands to Guides**: pulls every strand onto its nearest guide. Sliders: Clump amount, start, shape, twist, noise. With **Live (Beta)** on, the groom follows the sliders and the button accepts the result. The groom needs guides; use the Guide tool or *Add Random Guides* first.
@@ -283,7 +306,7 @@ Actions work on the whole groom and can be undone with **Undo Stroke**.
 * **Guides to Strands** (new in 0.4): makes strands out of the guides of the ticked hair groups, the opposite of the Guide tool. **Strands per guide** 1 is an exact copy of every guide; more plant extra strands within **Spread** (cm) of the guide root that gather towards it at the tip. Width and colour come from the nearest strand (a fine default width if the group has no strands); a painted selection limits which guides are used; the guides stay.
 * **Show all guides** draws every guide of the ticked hair groups. Unreal never renders guides, so this is the only way to see them.
 
-<a href="assets/groom_actions.jpg"><img src="assets/groom_actions.jpg" alt="Groom actions"></a>
+<a href="assets/groom_actions.jpg"><img src="assets/groom_actions.jpg" alt="The hair and all its guides"></a>
 
 ### Simulation zones (Beta, added in version 0.2)
 
@@ -333,6 +356,10 @@ Every change is an Undo step (changes in a quick row, such as a slider drag, are
 
 ### Hair cards (Beta, added in version 0.3)
 
+<a href="assets/cards_tubes.jpg"><img src="assets/cards_tubes.jpg" alt="Strands, hair cards and tube hair"></a>
+
+<a href="assets/panel_cards.png"><img src="assets/panel_cards.png" alt="The HAIR CARDS section of the panel" width="420"></a>
+
 **Hair cards** make a light version of the hair for the distance, entirely inside the editor: no Python, no external tool, no installation. Every clump of the ticked hair groups becomes one flat strip that follows the middle of the clump and is as wide as the clump is, and the strands of the clump are drawn into the strip's part of a texture atlas: fine strands, thinner towards the tip, fading in at the root (a soft hairline) and out at the tip, each a little thicker or fainter than the next and leaning its own way (the highlights break up into strands), laid over each other so the coverage adds up where they cross. When a clump has fewer strands than **Strands per card**, more are made between them, spread over the whole width of the card. Strands start a little further along the card one by one, so the hairline is uneven instead of the straight edge of a card.
 
 **Texture tiles** (24 by default) work the way the cards of the MetaHuman grooms are made (Unreal's card generator: about 20 tiles of 512 pixels wide on a 4096 atlas shared by about 2000 cards). The cards of a group share a few large strand textures, one per typical clump of the group: how many strands it has, how much it draws together towards the tip, how much and how often its strands wave and how much shorter its short strands are. From these the tile is drawn the way Unreal draws one: neat strands from the root to the tip, dense in the middle, ending at different lengths, a few flyaways, crisp and nearly opaque; dense tiles for the body of the hair, sparse ones for the outside. Every card takes the tile of the clump most like its own, every other card mirrored. The textures use Unreal's compact layout (a tangent and coordinate texture and a coverage, depth and seed texture, mask compressed): on a 4096 atlas that is about a quarter of the memory of the full layout. Groups of fewer than 3000 strands (brows, lashes) get at most 2048. Set the tiles to 0 for a cell of its own per card; painted colours in the atlas need that and switch the tiles off by themselves.
@@ -365,6 +392,8 @@ Good to know:
 
 ### Tube hair (Beta, added in version 0.3)
 
+<a href="assets/panel_tubes.png"><img src="assets/panel_tubes.png" alt="The TUBE HAIR section of the panel" width="420"></a>
+
 **Tube hair** makes a very light version of the hair for the distance: every clump of the ticked hair groups becomes one closed tube that follows the middle of the clump, as wide as the clump is and thinner towards the tip. The tubes use the same hair material as the cards and a strand texture made once for every groom (`T_GroomBrushTubeStrands_*` in `Content/GroomBrush/Cards`): every tube shows strands that wave a little, darker gaps between them and a tip that breaks up into strands of different lengths, in the hair colour of the strands material. The tubes are written as a static mesh per hair group and used as an extra **LOD** of the groom (Unreal's *Meshes* geometry), so the engine switches to them by itself when the groom gets small on the screen.
 
 1. Tick the hair groups that should get tubes (see *Hair groups*). Open **Tube hair (Beta)**.
@@ -381,6 +410,10 @@ Good to know:
 * Unreal allows eight LODs per hair group. A groom that has all eight gives its last LOD to the tubes.
 
 ### Combine grooms (Beta, added in version 0.3)
+
+<a href="assets/combine.jpg"><img src="assets/combine.jpg" alt="Hair only, then hair with eyebrows, eyelashes and stubble"></a>
+
+<a href="assets/panel_combine.png"><img src="assets/panel_combine.png" alt="The COMBINE GROOMS section of the panel" width="420"></a>
 
 **Combine grooms** puts hair groups of a second groom asset into a copy of the groom you are editing, so that a base hair and extra parts (a fringe, a beard, a bun, an extra layer) live in one groom asset. Neither groom is changed: the result is a new asset next to the base groom.
 
@@ -416,6 +449,8 @@ Good to know:
 * To show only some groups of the new groom, take only those groups when you combine, or switch off *Visible* of a group's LODs in the LOD settings of the new groom asset.
 
 ## 10. Hair material (Beta)
+
+<a href="assets/panel_material.png"><img src="assets/panel_material.png" alt="The HAIR MATERIAL section of the panel" width="420"></a>
 
 Pick a preset in **HAIR MATERIAL** to create a physically based strand material instance for the ticked hair groups. Presets include Jet Black, Chestnut, Caramel Brown, Golden Blonde, Platinum, Copper Red, Silver Grey, Pastel Pink and Ash Blue.
 
