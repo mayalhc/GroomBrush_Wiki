@@ -1,6 +1,6 @@
 # Groom Brush — User Guide (v0.5.0)
 
-🇺🇸 English | [🇰🇷 한국어](./KO_index.md)
+🇺🇸 English | [🇰🇷 한국어](./KO_index.md) | [🇨🇳 简体中文](./ZH_index.md) | [🇯🇵 日本語](./JA_index.md)
 
 Groom Brush lets you comb, smooth, cut, clump, lift, curl and otherwise reshape the hair curves of a Groom asset **directly in the Unreal Engine level editor viewport**, with brushes, the way the hair brushes work in Blender. It also gives you a selection mask, symmetry, groom-wide actions (clumping, clump IDs, guides), hair painting, per-group simulation settings, hair cards and tube hair LODs, combining grooms and a physically based hair material with colour presets.
 

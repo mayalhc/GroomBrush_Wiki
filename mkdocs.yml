@@ -21,6 +21,8 @@ nav:
   - GroomBrush Guide:
     - "Welcome to GroomBrush": index.md
     - "한국어 가이드": KO_index.md
+    - "简体中文指南": ZH_index.md
+    - "日本語ガイド": JA_index.md
   - "All add-ons & guides": https://mayalhc.github.io/guides/
 
 # 마크다운 확장 기능
